@@ -1,88 +1,246 @@
-# Impostor — One Phone Party Game
+# Impostor
 
-A polished, offline-first, pass-and-play party game. No accounts, no
-backend, no build step — just static files.
+A fast, minimal one-phone party game where everyone gets a secret word — except one player.
 
-## What's inside
+**No app required. No accounts. No internet during gameplay. Just pass the phone around and find the fake.**
 
+---
+
+## About
+
+Impostor is a social deduction party game designed specifically for playing with a group using **one phone**.
+
+There are two game modes:
+
+### Classic
+
+Everyone receives the same secret word.
+
+One player is secretly told:
+
+> You are the Impostor.
+
+The players then discuss the word and try to figure out who the Impostor is.
+
+### Different Word
+
+Everyone receives a word — except one player, who receives a **different but related word**.
+
+Nobody is explicitly told that they are the Impostor.
+
+Players have to figure out who received the different word.
+
+---
+
+## How to Play
+
+1. Choose the number of players.
+2. Select a game mode.
+3. Choose whether the Impostor should receive a hint.
+4. Select the topics you want to use.
+5. Press **Play**.
+6. Pass the phone to Player 1.
+7. Player 1 taps the card to reveal their secret.
+8. They tap again to hide it.
+9. Pass the phone to the next player.
+10. Continue until everyone has seen their secret.
+11. The game reveals the Impostor at the end.
+12. Discuss, accuse, and find the fake.
+
+The entire game is designed around keeping everyone's secret hidden while using only one device.
+
+---
+
+## Features
+
+- One-phone multiplayer
+- Classic Impostor mode
+- Different Word mode
+- Optional Impostor hints
+- Player count selection
+- Topic/category selection
+- Large built-in word database
+- Related word pairs for Different Word mode
+- Randomized word selection
+- Recently-used word avoidance
+- Offline-first gameplay
+- No accounts
+- No backend required
+- No API required during gameplay
+- Responsive mobile-first interface
+- Smooth 3D card reveal animation
+- Installable as a PWA
+- Works on mobile and desktop browsers
+
+---
+
+## Offline-First
+
+Impostor is designed to work without an internet connection after the application has been loaded.
+
+The word database and game logic are stored locally, so gameplay does not depend on:
+
+- APIs
+- Servers
+- Online databases
+- AI services
+- Network requests
+
+A service worker is included to cache the application for offline use.
+
+This makes the game suitable for situations where there is little or no internet access.
+
+---
+
+## Topics
+
+Players can choose which categories are included in a game.
+
+All topics are selected by default, but individual categories can be enabled or disabled.
+
+The word database is organized into categories so that games can be tailored to the group.
+
+Examples include:
+
+- Animals
+- Food
+- Places
+- Technology
+- Sports
+- Nature
+- Vehicles
+- Objects
+- Entertainment
+- Science
+- School
+- Travel
+- Music
+- Hobbies
+- Professions
+- Household
+- Clothing
+
+---
+
+## Tech Stack
+
+Impostor is intentionally lightweight.
+
+- HTML
+- CSS
+- Vanilla JavaScript
+- Local JavaScript word database
+- Service Worker
+- Web App Manifest
+- Progressive Web App (PWA)
+
+There is no backend required for the game itself.
+
+---
+
+## Project Structure
+
+```text
+impostor/
+├── index.html
+├── styles.css
+├── app.js
+├── words.js
+├── manifest.json
+├── sw.js
+├── logo.png
+├── favicon.png
+├── icon-192.png
+├── icon-512.png
+└── README.md
 ```
-index.html      Entry point
-styles.css      All styling (dark "card table" theme)
-words.js        Word database (1,024 words / 15 categories + 135 related pairs)
-app.js          Game logic and rendering (vanilla JS, no framework)
-manifest.json   PWA manifest (installable, "Add to Home Screen")
-sw.js           Service worker — caches everything for offline play
-icon.svg        Favicon
-icon-192.png    App icon
-icon-512.png    App icon
-```
 
-There is no build step. These files can be served exactly as they are
-by any static host.
+---
 
-## How to publish it online
+## PWA
 
-Any of these work — pick whichever is easiest for you:
+The project includes the components required for installation as a Progressive Web App:
 
-### Option A — Netlify (drag and drop, easiest)
-1. Go to https://app.netlify.com/drop
-2. Drag the whole `impostor` folder onto the page.
-3. You'll get a live URL in a few seconds. Done.
+- Web App Manifest
+- App icons
+- Service worker
+- Offline caching
+- Standalone display mode
 
-### Option B — Vercel
-1. Go to https://vercel.com/new
-2. Choose "Deploy without Git" / upload the folder (or connect a repo
-   containing these files).
-3. No build command needed — it's a static site.
+This allows the game to behave more like a native application when installed on supported devices.
 
-### Option C — GitHub Pages
-1. Create a new GitHub repo and push these files to it (at the repo
-   root, or in a `/docs` folder).
-2. In the repo's Settings → Pages, set the source to the branch/folder
-   you used.
-3. Your game will be live at `https://<username>.github.io/<repo>/`.
+---
 
-### Option D — Any other static host
-Cloudflare Pages, Surge, Firebase Hosting, an S3 bucket with static
-hosting, your own server, etc. — just upload the folder. There's
-nothing to install and nothing to configure.
+## Design Philosophy
 
-## Local testing
+The goal of Impostor is not to overload the player with menus and features.
 
-If you want to preview it on your own machine first:
+The interface is intentionally:
 
-```bash
-cd impostor
-python3 -m http.server 8000
-# then open http://localhost:8000 in a browser
-```
+- Minimal
+- Fast
+- Mobile-first
+- Easy to understand
+- Designed for groups
+- Focused on the game rather than the UI
 
-(Any static server works — `npx serve`, PHP's built-in server, etc.
-Opening `index.html` directly via `file://` will mostly work too, but
-the service worker/offline caching only activates when served over
-http(s).)
+The gameplay screen intentionally keeps the focus on the central card and the current player's secret.
 
-## Notes on the word database
+---
 
-The brief asked for "10,000+ words." Rather than pad the list with
-near-duplicate junk entries (which the brief itself warns against —
-"10,000 good words is better than 50,000 junk entries"), I built a
-curated set of **1,024 distinct, recognizable words across 15
-categories**, plus **135 hand-picked related pairs** for Different
-Word mode. Every entry was chosen individually for being concrete,
-guessable, and appropriate for a social party game. It's easy to grow
-— `words.js` is a plain object literal, so adding more words to any
-category (or a new category) is a matter of appending to an array.
+## Privacy
 
-## Extending it later
+Impostor does not require an account.
 
-The code is intentionally simple and componentized by function
-(state, rendering, event handling) rather than split into a framework
-component tree, so it's easy to hand to a build tool later if you
-want one. To add a new category:
+The game does not need a backend to function.
 
-1. Add an array to `CATEGORIES` in `words.js`.
-2. Add its label to `CATEGORY_LABELS` and its key to `CATEGORY_ORDER`.
-3. Optionally add a phrase for it to `HINT_PHRASES` in `app.js`.
+Gameplay data and the word database are handled locally in the browser.
 
-That's it — it will automatically appear in the topics sheet.
+---
+
+## Contributing
+
+Contributions and improvements are welcome.
+
+If you find a bug or have an idea for improving the game, feel free to open an issue or submit a pull request.
+
+Some areas that could be improved include:
+
+- Adding more high-quality words
+- Adding new categories
+- Adding new game modes
+- Improving accessibility
+- Improving animations
+- Improving offline/PWA support
+- Fixing bugs and edge cases
+
+---
+
+## Roadmap
+
+Potential future improvements:
+
+- [ ] More word categories
+- [ ] Larger related-word database
+- [ ] Additional game modes
+- [ ] Custom word lists
+- [ ] Better game statistics
+- [ ] More accessibility options
+- [ ] More PWA improvements
+- [ ] Native Android release
+
+---
+
+## License
+
+This project is currently not licensed for redistribution.
+
+If you want to use, modify, or redistribute the project, please check the repository's license information first.
+
+---
+
+## Credits
+
+Built as a lightweight alternative to complicated and cluttered online Impostor party games.
+
+**One phone. One game. Who is the fake?**
